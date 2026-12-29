@@ -41,14 +41,39 @@ Netflix Movies and TV Shows dataset from Kaggle.
 - Movie duration and release year have a weak negative correlation (approximately -0.21).
 
 ## Visualisations
-The project includes charts such as:
-- Movies vs TV Shows distribution.
-- Top 10 countries.
-- Top 10 genres.
-- Release-year trends.
-- Movie duration histogram.
-- Movie duration boxplot.
-- Correlation heatmap.
+
+### Movies vs TV Shows
+![Movies vs TV Shows](images/content_types.png)
+
+About 70% of the titles are movies and 30% are TV shows.
+
+### Top 10 Countries
+![Top 10 countries](images/top_countries.png)
+
+The United States leads by far, appearing on 3,690 titles.
+
+### Release Years
+![Release years](images/release_years.png)
+
+2018 has the most titles of any release year, with 1,147.
+
+### Top 10 Genres
+![Top 10 genres](images/top_genres.png)
+
+International Movies is the most common genre, with 2,752 titles.
+
+### Movie Duration
+| Histogram | Boxplot |
+|---|---|
+| ![Histogram](images/duration_histogram.png) | ![Boxplot](images/duration_boxplot.png) |
+
+Most movies are roughly 80 to 120 minutes long.
+There are many outliers, both very short and very long movies.
+
+### Correlation Heatmap
+![Correlation heatmap](images/correlation_heatmap.png)
+
+Newer movies tend to be slightly shorter, but the link is weak (correlation of about -0.21).
 
 ## What I Learned
 - Working with Pandas and NumPy.
