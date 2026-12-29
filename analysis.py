@@ -4,7 +4,11 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 df = pd.read_csv('netflix_titles.csv')
-#print(df.shape)
+
+print(df.shape)
+
+
+
 
 df_clean = df.copy()
 df_clean['director'] = df_clean['director'].fillna('Unknown') 
@@ -13,9 +17,9 @@ df_clean['country'] = df_clean['country'].fillna('Unknown')
 df_clean['rating'] = df_clean['rating'].fillna('Unknown')
 
 
+
 df_clean['date_added'] = df_clean['date_added'].fillna('Unknown')
 df_clean['duration'] = df_clean['duration'].fillna('Unknown')
-
 
 
 per1 = len(df_clean[df_clean['type'] == "Movie"])/len(df_clean)*100
@@ -40,7 +44,7 @@ directors = directors.str.strip()
 categories = df_clean['listed_in'].str.split(',').explode()
 categories = categories.str.strip()
 print("\n Top 10 genres")
-
+print(categories.value_counts().head(10))
 
  # 10 longest movie in the dataset
 movies = df_clean[df_clean['type'] == 'Movie'].copy() # Select only movies
@@ -56,6 +60,7 @@ movies_sorted = movies.sort_values(
 )
 
 
+
 avg = movies['duration_num'].mean() #avg duration of movies in the dataset
 print("Avg movie duration:\n" , avg)
 recent_movies = movies[movies['release_year'] > 2015]
@@ -65,18 +70,21 @@ recent_movies = movies[movies['release_year'] > 2015]
 
 counts = df_clean['type'].value_counts()    
 print(counts)
-sns.countplot(data=df_clean , x='type', palette=['orange' , 'blue']) # u can use counts or sns. Both will give ame o/p.
+sns.countplot(data=df_clean, x='type', hue='type', palette=['orange', 'blue'], legend=False) # u can use counts or sns. Both will give same o/p.
+#plt.bar(counts.index , counts.values)
 plt.title("Netflix Content Distribution")
 plt.xlabel("Content type")
 plt.ylabel("Number of Titles")
 
-plt.savefig("images/content_types.png", bbox_inches="tight")
+plt.savefig("Images/content_types.png" , bbox_inches = "tight")
 plt.show() 
+
+#plt.bar_label(bars)
 
 # create top 10 countries horizontal bar chart
 
 plt.title('Top 10 Countries by Netflix title Count')
-plt.xlabel('Number of Netfix Titles')
+plt.xlabel('Number of Netflix Titles')
 plt.ylabel('Country')
 
 #countries = df_clean['country'].str.split(',').explode()
@@ -85,7 +93,8 @@ plt.ylabel('Country')
 top_10 = countries.value_counts().head(10)
 sns.barplot(x=top_10.values , y=top_10.index) # You can use matplotlib or seaborn to plot the graph.
 
-plt.savefig("images/top_countries.png", bbox_inches="tight")
+
+plt.savefig("Images/top_countries.png" , bbox_inches = "tight")
 plt.show()
 
 # create linechart for content released over the years
@@ -109,7 +118,7 @@ plt.xlabel('Release Year')
 plt.ylabel('Number of Titles')
 plt.legend()
 
-plt.savefig("images/release_years.png", bbox_inches="tight")
+plt.savefig("Images/release_years.png" , bbox_inches = "tight")
 plt.show()
 
 
@@ -123,7 +132,7 @@ plt.title('Distribution of Movie Durations')
 plt.xlabel('Duration(in mins)')
 plt.ylabel('Number of Movies')
 
-plt.savefig("images/duration_histogram.png", bbox_inches="tight")
+plt.savefig("Images/duration_histogram.png" , bbox_inches = "tight")
 plt.show()
 
 
@@ -142,7 +151,7 @@ plt.xlabel('Number of titles')
 plt.ylabel('Genre')
 plt.tight_layout() # In horizontal bar, u can use this to see the label of y-axis
 
-plt.savefig("images/top_genres.png", bbox_inches="tight")
+plt.savefig("Images/top_genres.png" , bbox_inches = "tight")
 plt.show()
 
 
@@ -154,7 +163,7 @@ sns.boxplot(y=data)
 plt.title('Distribution of Movie Durations')
 plt.ylabel('Duration(in mins)')
 
-plt.savefig("images/duration_boxplot.png", bbox_inches="tight")
+plt.savefig("Images/duration_boxplot.png" , bbox_inches = "tight")
 plt.show()
 
 correlation = movies[['release_year', 'duration_num']].corr()
@@ -162,7 +171,7 @@ print("\nCorrelation:\n", correlation)
 sns.heatmap(correlation , annot = True , cmap ='coolwarm')
 plt.title('Correlation Heatmap')
 
-plt.savefig("images/correlation_heatmap.png", bbox_inches="tight")
+plt.savefig("Images/correlation_heatmap.png" , bbox_inches = "tight")
 plt.show()
 
 
